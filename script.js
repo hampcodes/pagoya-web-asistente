@@ -1,5 +1,6 @@
-// Cambia esta URL por la de Render cuando publiques el backend.
-const BACKEND = "http://127.0.0.1:8000";
+// En local usa el backend local; ya publicado (Netlify), usa el de Render.
+const esLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+const BACKEND = esLocal ? "http://127.0.0.1:8000" : "https://pagoya-backend.onrender.com";
 
 // Nombre del asistente (cambialo por el que quieras)
 const ASISTENTE = "PagoYaBot";

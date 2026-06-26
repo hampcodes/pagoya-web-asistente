@@ -73,18 +73,20 @@ Asegúrate de que el backend esté corriendo en `http://127.0.0.1:8000`.
 
 ## Configuración
 
-La única configuración está al inicio de `script.js`:
+La configuración está al inicio de `script.js`. La URL del backend se elige **sola**:
+en local usa `localhost`, y ya publicado usa el backend de Render.
 
 ```js
-// URL del backend. En local apunta a localhost; en producción, a tu URL de Render.
-const BACKEND = "http://127.0.0.1:8000";
+// En local usa el backend local; ya publicado, usa el de Render.
+const esLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+const BACKEND = esLocal ? "http://127.0.0.1:8000" : "https://pagoya-backend.onrender.com";
 
 // Nombre del asistente (cámbialo por el que quieras)
 const ASISTENTE = "PagoYaBot";
 ```
 
-Cuando despliegues el backend en Render, cambia `BACKEND` por tu URL, por ejemplo:
-`https://pagoya-backend.onrender.com`.
+- Backend en producción: **https://pagoya-backend.onrender.com**
+- Si tu backend tiene otra URL, cámbiala en esa línea.
 
 ---
 
@@ -109,12 +111,23 @@ Preguntas que puedes escribir, por ejemplo:
 
 ## Despliegue en Netlify
 
-Es un sitio estático: no necesita configuración ni build.
+Es un sitio estático: no hay build. Incluye un `netlify.toml` con `publish = "."`
+para que Netlify **encuentre el `index.html`** (si no, a veces "no detecta la página").
 
-1. Cambia `BACKEND` en `script.js` por la URL del backend en Render.
-2. En Netlify: **Add new site → Deploy manually** y arrastra la carpeta `frontend`
-   (o conecta el repo indicando esta carpeta como directorio a publicar).
-3. Netlify te dará una URL pública del sitio.
+**Opción A — desde GitHub (recomendada):**
+1. En Netlify: **Add new site → Import from Git** y conecta el repo del frontend.
+2. En *Build settings*:
+   - **Branch to deploy:** `main`
+   - **Base directory:** déjalo **vacío** (si el `index.html` está en la raíz del repo).
+     Si el frontend está dentro de una subcarpeta del repo, pon ahí el nombre (ej. `frontend`).
+   - **Build command:** vacío · **Publish directory:** `.`
+3. Deploy. Netlify te dará una URL pública.
+
+**Opción B — manual (la más simple):**
+- **Add new site → Deploy manually** y arrastra la carpeta `frontend`.
+
+> El `netlify.toml` ya define `publish = "."`, así que normalmente con dejar el Base
+> directory vacío es suficiente.
 
 ---
 

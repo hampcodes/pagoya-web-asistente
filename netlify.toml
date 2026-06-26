@@ -1,0 +1,5 @@
+# Configuracion de Netlify para un sitio estatico (HTML/CSS/JS), sin build.
+# "publish = ." le dice a Netlify que publique esta carpeta tal cual,
+# donde esta el index.html. Asi detecta la pagina sin problema.
+[build]
+  publish = "."

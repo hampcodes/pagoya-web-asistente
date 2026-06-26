@@ -22,14 +22,21 @@ se actualiza solo.
 
 ## Tabla de contenido
 
-1. [Características](#características)
-2. [Estructura](#estructura)
-3. [Requisitos](#requisitos)
-4. [Ejecutar en local](#ejecutar-en-local)
-5. [Configuración](#configuración)
-6. [Cómo funciona](#cómo-funciona)
-7. [Despliegue en Netlify](#despliegue-en-netlify)
-8. [Notas](#notas)
+1. [Arquitectura](#arquitectura)
+2. [Características](#características)
+3. [Estructura](#estructura)
+4. [Requisitos](#requisitos)
+5. [Ejecutar en local](#ejecutar-en-local)
+6. [Configuración](#configuración)
+7. [Cómo funciona](#cómo-funciona)
+8. [Despliegue en Netlify](#despliegue-en-netlify)
+9. [Notas](#notas)
+
+---
+
+## Arquitectura
+
+![Arquitectura del sistema](img/arquitectura.png)
 
 ---
 

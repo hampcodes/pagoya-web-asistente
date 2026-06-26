@@ -42,6 +42,21 @@ button:hover { background: #163b5c; }
   min-height: 24px;
 }
 
+/* Texto "procesando" que parpadea suavemente mientras espera */
+#respuesta.procesando {
+  color: #6b6b6b;
+  animation: pulso 1.1s ease-in-out infinite;
+}
+@keyframes pulso {
+  50% { opacity: 0.35; }
+}
+
+/* Boton deshabilitado mientras procesa */
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 #salir { float: right; background: none; border: none; color: #6b6b6b; cursor: pointer; padding: 4px; font-size: 13px; }
 #salir:hover { color: #1a1a1a; text-decoration: underline; }
 #tituloGrafico { font-size: 14px; color: #6b6b6b; margin: 24px 0 8px; }

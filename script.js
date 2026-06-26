@@ -15,6 +15,7 @@ const saludo      = document.getElementById("saludo");
 const inputTexto  = document.getElementById("texto");
 const respuesta   = document.getElementById("respuesta");
 const canvas      = document.getElementById("grafico");
+const btnEnviar   = document.getElementById("enviar");
 
 let idUsuario = null;
 let grafico = null;
@@ -29,7 +30,7 @@ const mostrarPanel = (id) => {
   if (hora < 12) saludoHora = "Buenos días";
   else if (hora < 19) saludoHora = "Buenas tardes";
   saludo.textContent = saludoHora + ". Soy tu asistente " + ASISTENTE + ". ¿En qué te puedo ayudar?";
-  dibujarGrafico();
+  graficoPorDefecto();
 };
 
 // ---- Login (por correo) ----
@@ -57,26 +58,38 @@ document.getElementById("salir").addEventListener("click", () => {
 // ---- Preguntar al asistente ----
 const preguntar = async () => {
   const texto = inputTexto.value.trim();
-  if (!texto) return;
-  respuesta.textContent = "...";
-  const res = await fetch(BACKEND + "/preguntar", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ texto, usuario_id: idUsuario })
-  });
-  const data = await res.json();
-  respuesta.textContent = data.respuesta;
-  inputTexto.value = "";
-  dibujarGrafico();                 // refresca el grafico tras cada operacion
+  if (!texto || btnEnviar.disabled) return;        // ignora si esta vacio o ya esta procesando
+
+  // Mostrar "procesando" y bloquear el boton mientras espera la respuesta
+  respuesta.textContent = "El asistente está procesando…";
+  respuesta.classList.add("procesando");
+  btnEnviar.disabled = true;
+
+  try {
+    const res = await fetch(BACKEND + "/preguntar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ texto, usuario_id: idUsuario })
+    });
+    const data = await res.json();
+    respuesta.textContent = data.respuesta;
+    inputTexto.value = "";
+    if (data.grafico) pintarGrafico(data.grafico);   // gráfico que pidió (categoría, mes…)
+    else graficoPorDefecto();                          // si no, refresca el de por categoría
+  } catch (e) {
+    respuesta.textContent = "No se pudo conectar con el servidor. Intenta de nuevo (puede estar despertando).";
+  } finally {
+    respuesta.classList.remove("procesando");
+    btnEnviar.disabled = false;     // vuelve a habilitar el boton
+  }
 };
 
-document.getElementById("enviar").addEventListener("click", preguntar);
+btnEnviar.addEventListener("click", preguntar);
 inputTexto.addEventListener("keydown", (e) => { if (e.key === "Enter") preguntar(); });
 
-// ---- Grafico de gasto por categoria (siempre visible, se actualiza solo) ----
-const dibujarGrafico = async () => {
-  const res = await fetch(BACKEND + "/grafico/" + idUsuario);
-  const g = await res.json();
+// ---- Grafico: pinta unos datos (titulo, labels, valores) ----
+const pintarGrafico = (g) => {
+  document.getElementById("tituloGrafico").textContent = g.titulo;
   if (grafico) {                    // si ya existe, solo actualizamos sus datos
     grafico.data.labels = g.labels;
     grafico.data.datasets[0].data = g.valores;
@@ -88,6 +101,12 @@ const dibujarGrafico = async () => {
     data: { labels: g.labels, datasets: [{ data: g.valores, backgroundColor: "#1f4e79" }] },
     options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
   });
+};
+
+// Trae del backend el grafico por defecto: gasto por categoria
+const graficoPorDefecto = async () => {
+  const g = await (await fetch(BACKEND + "/grafico/" + idUsuario)).json();
+  pintarGrafico({ titulo: "Gasto por categoría", labels: g.labels, valores: g.valores });
 };
 
 // Al cargar la pagina: si ya hay una sesion guardada, muestra el asistente directo (no vuelve al login)

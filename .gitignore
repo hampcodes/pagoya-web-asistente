@@ -1,0 +1,12 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Configuracion del editor
+.vscode/
+
+# Dependencias (por si mas adelante usas npm)
+node_modules/
+
+# Variables de entorno (por si las llegas a usar)
+.env

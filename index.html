@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asistente de gastos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+
+    <!-- Login -->
+    <div id="login">
+      <h1>Iniciar sesión</h1>
+      <input id="correo" type="email" placeholder="Correo">
+      <input id="clave" type="password" placeholder="Contraseña">
+      <button id="entrar">Entrar</button>
+      <p id="loginMsg"></p>
+    </div>
+
+    <!-- Asistente -->
+    <div id="chat" hidden>
+      <button id="salir">Salir</button>
+      <h1 id="saludo"></h1>
+      <div class="fila">
+        <input id="texto" placeholder="Ej: mi gasto por categoría">
+        <button id="enviar">Enviar</button>
+      </div>
+      <p id="respuesta"></p>
+      <h2 id="tituloGrafico">Gasto por categoría</h2>
+      <canvas id="grafico"></canvas>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

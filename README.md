@@ -13,6 +13,11 @@ se actualiza solo.
 
 **Autor:** Henry Antonio Mendoza Puerta
 
+**Demo en vivo:**
+
+- Aplicación (este frontend): https://pagoya-app.netlify.app
+- API (backend): https://pagoya-backend.onrender.com
+
 ---
 
 ## Tabla de contenido

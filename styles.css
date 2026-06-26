@@ -57,6 +57,21 @@ button:disabled {
   cursor: default;
 }
 
+/* Leyenda de preguntas de ejemplo (solo etiquetas, no se pueden seleccionar) */
+.ejemplos {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #6b6b6b;
+}
+.ejemplos span {
+  display: inline-block;
+  background: #f0f0f0;
+  color: #444;
+  padding: 3px 9px;
+  border-radius: 12px;
+  margin: 3px 4px 0 0;
+}
+
 #salir { float: right; background: none; border: none; color: #6b6b6b; cursor: pointer; padding: 4px; font-size: 13px; }
 #salir:hover { color: #1a1a1a; text-decoration: underline; }
 #tituloGrafico { font-size: 14px; color: #6b6b6b; margin: 24px 0 8px; }
